@@ -73,20 +73,3 @@ What permissions did you configure on the bucket to allow public read access (if
 
 ---
 
-## Problems and how I solved them (optional)
-
-No significant problems were encountered during this lab.
-
----
-
-## AI note (optional)
-
-No AI tool suggestions were used for this lab.
-
----
-
-## Clean up
-
-- S3 bucket emptied and deleted (all objects removed).
-- Any associated resources (e.g., IAM roles, CloudFront distributions) removed if created.
----

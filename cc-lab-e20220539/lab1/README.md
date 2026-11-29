@@ -150,20 +150,6 @@ The security group only has an **HTTP rule (port 80)** open — there is no **HT
 - **Where set:** The 10 GiB root volume size was configured in the **Storage** section of the launch wizard (Step 4: "Add Storage" / "Configure storage"). The default root volume (`/dev/xvda` or `/dev/sda1`) was set to 10 GiB with the "Delete on termination" flag enabled.
 - **How to check on running instance:** You can verify the volume size by running `df -h /` in the terminal on the instance. This shows the total and available disk space. Alternatively, `lsblk` lists block devices and their sizes. In the AWS EC2 console, you can also check under **EC2 > Volumes** for the attached EBS volume and its size.
 
----
-
-## Problems and how I solved them
-
-No significant problems were encountered during this lab. All instances launched and connected successfully on the first attempt.
-
----
-
-## AI note
-
-No AI tool suggestions were used for this lab.
-
----
-
 ## Clean up
 
 **Part 1.1:** instance terminated, key pair (`aws-bootstrap-key-pair`) and security group (`aws-bootstrap-security-group`) deleted.

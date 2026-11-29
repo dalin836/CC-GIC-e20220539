@@ -9,45 +9,45 @@
 
 ## Security groups
 
-![Load balancer security group](./01-sg-load-balancer.png)
+![Load balancer security group](./image/01-sg-load-balancer.png)
 
-![Launch template security group](./02-sg-launch-template.png)
+![Launch template security group](./image/02-sg-launch-template.png)
 
 ## Target group
 
-![Load balancer target group](./03-target-group.png)
+![Load balancer target group](./image/03-target-group.png)
 
-![Target group health checks](./04-health-checks.png)
+![Target group health checks](./image/04-health-checks.png)
 
 ## Application Load Balancer
 
-![Load balancer list](./05-load-balancer-list.png)
+![Load balancer list](./image/05-load-balancer-list.png)
 
-![Load balancer details](./06-load-balancer-details.png)
+![Load balancer details](./image/06-load-balancer-details.png)
 
 ## Launch template
 
-![Auto Scaling launch template](./07-launch-template.png)
+![Auto Scaling launch template](./image/07-launch-template.png)
 
 ## Auto Scaling group
 
-![Auto Scaling groups](./08-asg-list.png)
+![Auto Scaling groups](./image/08-asg-list.png)
 
-![Auto Scaling group details](./09-asg-details.png)
+![Auto Scaling group details](./image/09-asg-details.png)
 
 ## Load balancing test
 
-![First request](./10-browser-1.png)
+![First request](./image/10-browser-1.png)
 
-![Second request, different host](./11-browser-2.png)
+![Second request, different host](./image/11-browser-2.png)
 
 ## Simulated application failure
 
-![Stopping httpd](./12-stop-httpd.png)
+![Stopping httpd](./image/12-stop-httpd.png)
 
-![Target unhealthy or draining](./13-target-unhealthy.png)
+![Target unhealthy or draining](./image/13-target-unhealthy.png)
 
-![New target healthy](./14-target-replaced.png)
+![New target healthy](./image/14-target-replaced.png)
 
 **About how many minutes passed between stopping `httpd` and the new instance becoming healthy?** [Enter the time observed]
 
