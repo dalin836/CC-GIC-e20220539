@@ -6,7 +6,7 @@
 - **Date completed:**
 
 ## 1. Custom VPC & Dual /25 Subnets
-![VPC and /25 subnets](/home/dalin/I5/cloud-computing/cc-gic-e20220539/cc-lab-e20220539/Midterm/image/01-vpc-subnets.png)
+![VPC and /25 subnets](images/01-vpc-subnets.p)
 
 ## 2. NAT Gateway & Private Route Table
 ![NAT GW and priv-rt](images/02-nat-and-routes.png)
