@@ -2,10 +2,12 @@
 
 Copy this template to `cc-lab-YOUR_ID/lab10/README.md` in your own repository. Follow [the instructions](lab10-instruction.md). Put your screenshots in `lab10/images/`, the CloudFormation templates in `lab10/cloudformation/` and your Terraform code in `lab10/terraform/`.
 
-- **Student name:**
-- **Student ID:**
-- **Learner Lab user name:**
-- **Where I ran Terraform** (Windows/WSL/macOS/Linux, Terraform version):
+- **Student name:Eng Dalin**
+- **Student ID:e20220539**
+- **Learner Lab user name:Infrastructure as Code**
+- **Where I ran Terraform** (Windows/WSL/macOS/Linux, Terraform version):Terraform v1.17.3
+on linux_amd64
+
 - **Date completed:**
 
 ---
@@ -66,15 +68,31 @@ My Terraform code: [main.tf](terraform/main.tf) · [lambda.py](terraform/lambda.
 
 ## Questions
 
-1. In the CloudFormation **Changeset preview** of the update, which resources were added, and was the first instance changed or replaced? How can you tell?
-2. To remove everything in Part 10.1 you deleted one stack. What is the advantage compared with deleting each resource in the console?
-3. Why did you run `terraform init` again before creating the Lambda function?
-4. What is stored in `terraform.tfstate`, and why must it **not** be committed to Git?
-5. The `aws_s3_bucket_acl` block has a `depends_on`. What would go wrong without it?
-6. Compare CloudFormation and Terraform: name one thing they have in common and one difference you noticed in this lab.
+1. Change set
+Added: [resource names with Action = Add]. The first instance was [unchanged / modified / replaced].
+
+How to tell: the Action column shows Add, Modify or Remove. If the first instance isn't listed, it isn't being changed. If it shows Modify, check Replacement: False means it's updated in place, True means it's replaced, and Conditional means it might be.
+
+2. Deleting one stack
+CloudFormation tracks everything the stack created and deletes it in dependency order. In the console, I'd have to find each resource myself, delete them in the right order, and could easily leave one running and costing money.
+
+3. Running terraform init again
+The archive_file data source uses the hashicorp/archive provider, which wasn't installed yet. init downloads it.
+
+4. terraform.tfstate
+It records the resources Terraform manages, their IDs and attributes, and dependencies, so Terraform can compare them with the code. It can contain sensitive values in plain text and account details, so it shouldn't be committed. A stale copy from Git could also cause wrong or conflicting changes.
+
+5. depends_on
+The ACL refers to the bucket, but not to the ownership controls or public access settings. Without depends_on, Terraform might set the ACL before those are applied. New buckets disable ACLs and block public access by default, so public-read would fail.
+
+6. CloudFormation and Terraform
+Both are declarative Infrastructure as Code: I describe the resources, and the tool creates them. The difference I noticed is that CloudFormation keeps track of the stack inside AWS, while Terraform kept a local terraform.tfstate file on my computer.
 
 ## Problems and how I solved them (optional)
-
+S3 bucket creation failed with AccessDenied. The Learner Lab blocks s3:GetBucketObjectLockConfiguration, which aws_s3_bucket calls. I removed the half-created bucket and used awscc_s3_bucket instead.
+The starter files link returned "Not Found". index.html was missing, so I wrote a replacement.
+Lambda creation failed with "Uploaded file must be a non-empty zip". I checked lambda.py and replaced it with my own handler that reads index.html from S3.
+Terraform reported undeclared resources. I had pasted the security group inside the instance block, then lost the AMI data block while fixing it. I restored both as separate top-level blocks.
 ## AI note (optional)
 
 One suggestion an AI tool gave you and how you checked it.
